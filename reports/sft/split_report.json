@@ -1,0 +1,93 @@
+{
+  "seed": 42,
+  "input": "data\\sft\\selected\\selected.jsonl",
+  "records": 49989,
+  "groups": 49721,
+  "largest_group": 35,
+  "split_counts": {
+    "test": 2499,
+    "val": 2499,
+    "train": 44991
+  },
+  "by_split_language": {
+    "train": {
+      "ur": 22491,
+      "en": 22500
+    },
+    "val": {
+      "ur": 1249,
+      "en": 1250
+    },
+    "test": {
+      "en": 1250,
+      "ur": 1249
+    }
+  },
+  "by_split_category": {
+    "train": {
+      "reasoning": 5130,
+      "translation": 6300,
+      "qa": 13053,
+      "sentiment": 1350,
+      "ethics": 1350,
+      "general_instruction": 5850,
+      "information_extraction": 898,
+      "generation": 6741,
+      "classification": 3420,
+      "summarization": 899
+    },
+    "val": {
+      "translation": 350,
+      "general_instruction": 325,
+      "reasoning": 285,
+      "classification": 190,
+      "generation": 374,
+      "sentiment": 75,
+      "qa": 724,
+      "ethics": 75,
+      "summarization": 50,
+      "information_extraction": 51
+    },
+    "test": {
+      "classification": 190,
+      "qa": 723,
+      "generation": 374,
+      "information_extraction": 51,
+      "reasoning": 285,
+      "general_instruction": 325,
+      "ethics": 75,
+      "translation": 350,
+      "summarization": 51,
+      "sentiment": 75
+    }
+  },
+  "link_kinds_merged": {
+    "prompt": 13,
+    "pair": 2
+  },
+  "near_duplicate_merges": 254,
+  "cross_split_violations": {
+    "src": 0,
+    "art": 0,
+    "url": 0,
+    "prompt": 0,
+    "pair": 0,
+    "trans": 0
+  },
+  "cross_split_near_duplicate_pairs_minhash_0.8": 0,
+  "checks_performed": [
+    "source record id",
+    "article hash",
+    "URL",
+    "normalized exact prompt",
+    "normalized prompt+response pair",
+    "translation counterparts (response == prompt line)",
+    "MinHash near-duplicate prompts (5-word shingles, 64 perms, 16 bands, est. Jaccard>=0.8)"
+  ],
+  "limitations": [
+    "MinHash with banding can miss near-duplicates below ~0.8 similarity",
+    "no semantic/paraphrase leakage detection",
+    "Dolly/UltraChat upstream overlap with other datasets not checked",
+    "CPT-SFT overlap checked separately (check_cpt_overlap.py)"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "k_words": 10,
+  "sampling": "1 in 4",
+  "threshold": 0.3,
+  "sft_records": 51087,
+  "records_with_too_few_shingles(<3, not checkable)": 7474,
+  "cpt": {
+    "val": {
+      "cpt_documents": 4435,
+      "sft_records_with_any_shared_shingle_by_sft_split": {
+        "train": 49
+      },
+      "sft_records_substantial_overlap_by_sft_split": {}
+    },
+    "test": {
+      "cpt_documents": 4629,
+      "sft_records_with_any_shared_shingle_by_sft_split": {
+        "train": 50,
+        "val": 1,
+        "test": 1
+      },
+      "sft_records_substantial_overlap_by_sft_split": {}
+    }
+  },
+  "flagged_total": 0
+}

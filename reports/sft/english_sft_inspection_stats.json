@@ -1,0 +1,153 @@
+{
+    "dolly": {
+        "records_read": 15011,
+        "saved_records": 15011,
+        "empty_or_invalid": 0,
+        "duplicate_prompts": 190,
+        "duplicate_pairs": 15,
+        "cross_source_duplicate_prompts": 0,
+        "cross_source_duplicate_pairs": 0,
+        "records_with_context": 4467,
+        "category_distribution": {
+            "closed_qa": 1773,
+            "classification": 2136,
+            "open_qa": 3742,
+            "information_extraction": 1506,
+            "brainstorming": 1766,
+            "general_qa": 2191,
+            "summarization": 1188,
+            "creative_writing": 709
+        },
+        "prompt_script_distribution": {
+            "latin_script": 15010,
+            "mixed_or_other": 1
+        },
+        "response_script_distribution": {
+            "latin_script": 14912,
+            "unknown": 97,
+            "mixed_or_other": 2
+        },
+        "language_pair_distribution": {
+            "latin_script -> latin_script": 14911,
+            "latin_script -> unknown": 97,
+            "mixed_or_other -> latin_script": 1,
+            "latin_script -> mixed_or_other": 2
+        },
+        "prompt_token_lengths": {
+            "min": 1,
+            "max": 8317,
+            "mean": 98.08,
+            "median": 16,
+            "p95": 411,
+            "p99": 906
+        },
+        "response_token_lengths": {
+            "min": 1,
+            "max": 5447,
+            "mean": 79.93,
+            "median": 45,
+            "p95": 258,
+            "p99": 583
+        },
+        "combined_token_lengths": {
+            "min": 2,
+            "max": 8595,
+            "mean": 178.01,
+            "median": 103,
+            "p95": 557,
+            "p99": 1170
+        },
+        "total_prompt_tokens": 1472241,
+        "total_response_tokens": 1199807,
+        "total_content_tokens": 2672048,
+        "examples_above_512_content_tokens": 904,
+        "examples_above_1024_content_tokens": 204,
+        "examples_above_2048_content_tokens": 31,
+        "file_size_mb": 27.19
+    },
+    "ultrachat": {
+        "records_read": 20000,
+        "saved_records": 19997,
+        "empty_or_invalid": 3,
+        "duplicate_prompts": 0,
+        "duplicate_pairs": 0,
+        "cross_source_duplicate_prompts": 0,
+        "cross_source_duplicate_pairs": 0,
+        "records_with_context": 0,
+        "category_distribution": {
+            "unclassified": 19997
+        },
+        "prompt_script_distribution": {
+            "latin_script": 19990,
+            "mixed_or_other": 7
+        },
+        "response_script_distribution": {
+            "latin_script": 19990,
+            "mixed_or_other": 4,
+            "arabic_script": 3
+        },
+        "language_pair_distribution": {
+            "latin_script -> latin_script": 19983,
+            "mixed_or_other -> latin_script": 7,
+            "latin_script -> mixed_or_other": 4,
+            "latin_script -> arabic_script": 3
+        },
+        "prompt_token_lengths": {
+            "min": 2,
+            "max": 2993,
+            "mean": 174.69,
+            "median": 87,
+            "p95": 737,
+            "p99": 1141
+        },
+        "response_token_lengths": {
+            "min": 1,
+            "max": 1274,
+            "mean": 330.43,
+            "median": 267,
+            "p95": 881,
+            "p99": 1033
+        },
+        "combined_token_lengths": {
+            "min": 13,
+            "max": 3127,
+            "mean": 505.13,
+            "median": 439,
+            "p95": 1110,
+            "p99": 1302
+        },
+        "total_prompt_tokens": 3493360,
+        "total_response_tokens": 6607703,
+        "total_content_tokens": 10101063,
+        "examples_above_512_content_tokens": 8197,
+        "examples_above_1024_content_tokens": 1507,
+        "examples_above_2048_content_tokens": 20,
+        "file_size_mb": 80.6
+    },
+    "total": {
+        "records_read": 35011,
+        "saved_records": 35008,
+        "empty_or_invalid": 3,
+        "duplicate_prompts": 190,
+        "duplicate_pairs": 15,
+        "cross_source_duplicate_prompts": 0,
+        "cross_source_duplicate_pairs": 0,
+        "total_content_tokens": 12773111,
+        "examples_above_512_content_tokens": 9101,
+        "examples_above_1024_content_tokens": 1711,
+        "examples_above_2048_content_tokens": 51,
+        "file_size_mb": 107.78999999999999
+    },
+    "configuration": {
+        "tokenizer": "Qwen/Qwen2.5-0.5B",
+        "seed": 42,
+        "dolly_dataset": "databricks/databricks-dolly-15k",
+        "dolly_revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+        "ultrachat_dataset": "HuggingFaceH4/ultrachat_200k",
+        "ultrachat_revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+        "ultrachat_sample_limit": 20000,
+        "ultrachat_shuffle_buffer": 5000,
+        "ultrachat_strategy": "first user-assistant turn",
+        "token_counts_exclude_chat_template": true
+    }
+}

@@ -1,0 +1,68 @@
+{
+  "dataset": "large-traversaal/urdu-instruct",
+  "revision": "ef3bd1c37d13702335f57801d459f8c3818152c7",
+  "tokenizer": "Qwen/Qwen2.5-0.5B",
+  "seed": 42,
+  "official_test_records_excluded": 1084,
+  "counts": {
+    "read": 51686,
+    "automatic_pass": 48000,
+    "pending_review": 3685,
+    "labels_normalized": 7640,
+    "rejected": 1,
+    "reject_known_ambiguous_question": 1
+  },
+  "review_flags": {
+    "nontranslation_language_or_script_review": 2957,
+    "translation_direction_unclear": 665,
+    "translation_output_script_mismatch": 20,
+    "short_response": 88,
+    "possible_summarization_verify_source_passage": 40
+  },
+  "by_category": {
+    "generation": {
+      "read": 5907,
+      "automatic_pass": 5871,
+      "pending_review": 36
+    },
+    "translation": {
+      "read": 10001,
+      "automatic_pass": 9315,
+      "pending_review": 686
+    },
+    "qa": {
+      "read": 8177,
+      "automatic_pass": 8067,
+      "pending_review": 110
+    },
+    "classification": {
+      "read": 4662,
+      "pending_review": 491,
+      "automatic_pass": 4171
+    },
+    "ethics": {
+      "read": 9002,
+      "automatic_pass": 9001,
+      "pending_review": 1
+    },
+    "sentiment": {
+      "read": 4347,
+      "pending_review": 451,
+      "automatic_pass": 3896
+    },
+    "reasoning": {
+      "read": 9590,
+      "automatic_pass": 7679,
+      "pending_review": 1910,
+      "rejected": 1
+    }
+  },
+  "candidate_languages": {
+    "ur": 42572,
+    "en": 5428
+  },
+  "audit_sample_size": 301,
+  "ethics_cap_applied": false,
+  "summarization_supplement_added": false,
+  "semantic_review_completed": false
+}

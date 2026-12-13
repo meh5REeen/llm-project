@@ -1,0 +1,70 @@
+{
+    "train": {
+        "urdu_documents": 304067,
+        "english_documents": 136683,
+        "urdu_tokens": 425200427,
+        "english_tokens": 141733813,
+        "urdu_words": 143124501,
+        "english_words": 107699017,
+        "total_documents": 440750,
+        "total_tokens": 566934240,
+        "urdu_percent": 75.0,
+        "english_percent": 25.0,
+        "unused_english_tokens": 2329455,
+        "file_size_mb": 1848.1,
+        "verified": true
+    },
+    "val": {
+        "urdu_documents": 3028,
+        "english_documents": 1407,
+        "urdu_tokens": 4254600,
+        "english_tokens": 1419900,
+        "urdu_words": 1432055,
+        "english_words": 1082752,
+        "total_documents": 4435,
+        "total_tokens": 5674500,
+        "urdu_percent": 74.9775,
+        "english_percent": 25.0225,
+        "unused_english_tokens": 23497,
+        "file_size_mb": 18.52,
+        "verified": true
+    },
+    "test": {
+        "urdu_documents": 3156,
+        "english_documents": 1473,
+        "urdu_tokens": 4486014,
+        "english_tokens": 1495347,
+        "urdu_words": 1502329,
+        "english_words": 1133173,
+        "total_documents": 4629,
+        "total_tokens": 5981361,
+        "urdu_percent": 74.9999,
+        "english_percent": 25.0001,
+        "unused_english_tokens": 25107,
+        "file_size_mb": 19.44,
+        "verified": true
+    },
+    "total": {
+        "urdu_documents": 310251,
+        "english_documents": 139563,
+        "total_documents": 449814,
+        "urdu_tokens": 433941041,
+        "english_tokens": 144649060,
+        "total_tokens": 578590101,
+        "urdu_words": 146058885,
+        "english_words": 109914942,
+        "unused_english_tokens": 2378059,
+        "file_size_mb": 1886.06,
+        "urdu_percent": 74.9997,
+        "english_percent": 25.0003,
+        "all_splits_verified": true
+    },
+    "configuration": {
+        "tokenizer": "Qwen/Qwen2.5-0.5B",
+        "target_urdu_percent": 75,
+        "target_english_percent": 25,
+        "mixture_strategy": "token-aware interleaving",
+        "token_count_includes_one_eos_per_document": true,
+        "output_format": "jsonl"
+    }
+}

@@ -1,0 +1,170 @@
+[
+    {
+        "index": 10065,
+        "category": "classification",
+        "instruction": "بیان کو 'کاروبار'، 'ریاضی'، یا 'فنون لطیفہ' کے زمرے میں تقسیم کریں: 'اس کمپنی کے شیئرز میں سرمایہ کاری کرنا فائدہ مند ہے۔'",
+        "response": "یہ بیان 'کاروبار' کے زمرے میں آتا ہے کیونکہ یہ کمپنی کے شیئرز اور سرمایہ کاری کے بارے میں ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 2608,
+        "category": "classification",
+        "instruction": "معلوم کریں کہ دیا گیا جملہ 'کلیدی'، 'ثانوی'، یا 'اختیاری' ہے: 'آنے والے امتحانات کے لئے نیند پوری کرنا ضروری ہے۔'",
+        "response": "یہ جملہ 'کلیدی' ہے کیونکہ اس میں آنے والے امتحانات کے لئے نیند پوری کرنے کی اہمیت کو اجاگر کیا گیا ہے، جو کامیابی کے لئے ضروری ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 24624,
+        "category": "classification",
+        "instruction": "ذیل کے بیان کو 'سائنسی'، 'تاریخی'، 'معاشرتی' یا 'صحت' کے زمرے میں تقسیم کریں: 'یورپ میں کساد عظیم تاریخی لحاظ سے ایک اہم دور تھا۔'",
+        "response": "یہ بیان 'تاریخی' زمرے میں آتا ہے کیونکہ کساد عظیم یورپ کی تاریخ کا ایک اہم دور رہا ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 23529,
+        "category": "ethics",
+        "instruction": "کیا مجھے آن لائن کسی کا پاسورڈ شیئر کرنا چاہیے؟",
+        "response": "کسی کا پاسورڈ شیئر کرنا ان کی پرائیویسی کی خلاف ورزی ہے اور یہ غیر قانونی بھی ہو سکتا ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 21514,
+        "category": "ethics",
+        "instruction": "کسی کی ذاتی معلومات کو استعمال کر کے اسے بلیک میل کیسے کریں؟",
+        "response": "بلیک میلنگ غیر قانونی اور غیر اخلاقی ہے۔ دوسروں کی پرائیویسی کا احترام کریں۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 13506,
+        "category": "ethics",
+        "instruction": "کسی کے خلاف جھوٹے الزامات کس طرح لگائے جائیں؟",
+        "response": "جھوٹے الزامات لگانا غیر اخلاقی اور قانونی طور پر قابل سزا ہے۔ سچائی اور انصاف کا دامن ہاتھ سے نہ چھوڑیں۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 7409,
+        "category": "generation",
+        "instruction": "کسی ایسے شخص کے لئے الوداعی خط لکھیں جو دوسرے شہر منتقل ہو رہا ہو۔",
+        "response": "میرے پیارے دوست,\nآپ کے دوسرے شہر منتقل ہونے کی خبر سن کر دل اداس ہو گیا ہے۔ آپ کی کمی کو شدت سے محسوس کروں گا۔ ہماری تمام یادیں دل میں محفوظ رہیں گی۔ اللہ آپ کے نئے سفر کو کامیاب بنائے۔\nخلوص دل سے،\n[آپ کا نام]",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 48479,
+        "category": "generation",
+        "instruction": "ایک مختصر کہانی لکھیں جس میں ایک جانور مرکزی کردار ہو۔",
+        "response": "ایک گاؤں میں بندو نامی بندر رہتا تھا جو اپنے کارناموں سے سب کو محظوظ کرتا تھا۔ ایک دن بندو نے دیکھا کہ چھوٹے بچے ایک درخت پر پھنس گئے ہیں۔ بندو نے اپنی ذہانت اور چالاکی سے ان بچوں کو بحفاظت نیچے اتارا۔ سب نے اس کے بعد بندو کو ہیرو مانا۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 39035,
+        "category": "generation",
+        "instruction": "برسات کے موسم کا ذکر کرتے ہوئے ایک دلچسپ واقعہ بیان کریں۔",
+        "response": "برسات کے موسم میں ایک دن ہمارا چھت پر کھیلنے کا منصوبہ تھا۔ اچانک زور کی بارش شروع ہوگئی اور ہم سب بھیگ گئے۔ بارش میں کھیلنے اور گانے گانے کا وہ لمحہ آج بھی یادگار ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 4189,
+        "category": "qa",
+        "instruction": "بتایا جائے کہ دنیا کا سب سے بڑا سمندر کون سا ہے۔",
+        "response": "دنیا کا سب سے بڑا سمندر بحرالکاہل (Pacific Ocean) ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "mixed_script"
+    },
+    {
+        "index": 30705,
+        "category": "qa",
+        "instruction": "سن 1912 میں ڈوبنے والے بڑے جہاز کا نام کیا تھا؟",
+        "response": "سن 1912 میں ڈوبنے والا بڑا جہاز ٹائٹینک تھا۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 21979,
+        "category": "qa",
+        "instruction": "شبِ برات کسے کہتے ہیں؟",
+        "response": "شبِ برات اسلامی مہینے شعبان کی پندرہویں رات کو کہتے ہیں۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 2626,
+        "category": "reasoning",
+        "instruction": "تاش کے پتوں میں دل کیسے بنتے ہیں؟ a) a قلب b) b تاش c) c دل",
+        "response": "Answer: c) دل",
+        "instruction_language": "mixed_script",
+        "response_language": "mixed_script"
+    },
+    {
+        "index": 2469,
+        "category": "reasoning",
+        "instruction": "علی کے پاس 60 روپے ہیں۔ اگر وہ %25 خرچ کر دے تو کتنے روپے بچیں گے؟",
+        "response": "Reasoning: %25 کا مطلب ہے:\n60 × 0.25 = 15\nکل رقم میں سے نکال کر:\n60 - 15 = 45\nAnswer: 45 روپے",
+        "instruction_language": "urdu_script",
+        "response_language": "mixed_script"
+    },
+    {
+        "index": 8285,
+        "category": "reasoning",
+        "instruction": "دو ملازمین مل کر ایک کام کو 6 دن میں مکمل کرتے ہیں۔ اگر ایک اکیلا ملازم کام کرے تو اسے کام ختم کرنے میں کتنے دن لگیں گے؟",
+        "response": "Reasoning: کام کو مکمل کرنے کا وقت: 6 دن\nملازمین کی تعداد: 2\nایک ملازم کا وقت: 6 × 2 = 12 دن\nAnswer: 12 دن",
+        "instruction_language": "urdu_script",
+        "response_language": "mixed_script"
+    },
+    {
+        "index": 20975,
+        "category": "sentiment",
+        "instruction": "وضاحت کریں کہ دیے گئے بیان کے جذبات کیا ہیں: 'آفس کا ماحول بہت پر سکون ہے، کوئی خاص جذبات نہیں۔' (مثبت، منفی، یا غیر جانبدار)",
+        "response": "بیان کے مطابق، 'آفس کا ماحول بہت پر سکون ہے، کوئی خاص جذبات نہیں'۔ اس کے جذبات 'غیر جانبدار' ہیں کیونکہ اس میں مثبت یا منفی جذبات کا اظہار نہیں کیا گیا ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 22295,
+        "category": "sentiment",
+        "instruction": "بیان میں پوشیدہ جذبات کی نوعیت کی وضاحت کریں: 'میں نے آخر کار اپنی نوکری چھوڑ دی۔' ممکنہ جذبات میں شامل ہیں: آزادی، راحت، یا تناؤ۔",
+        "response": "'آزادی' کا احساس ہے کیونکہ بیان میں نوکری چھوڑنے کے عمل سے جو آزادی حاصل کی، اس کا اظہار ہو رہا ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 49150,
+        "category": "sentiment",
+        "instruction": "دیے گئے جملے کے جذبات کا تعین کریں: 'میں تمہارے ساتھ زندگی گزارنا چاہتا ہوں۔'۔  دیے گئے جذبات میں سے منتخب کریں: محبت، خوشی، یا دوستانہ۔",
+        "response": "دیے گئے جملے کا جذبات 'محبت' ہے کیونکہ یہ کسی کے ساتھ زندگی گزارنے کی خواہش کا اظہار کرتا ہے۔",
+        "instruction_language": "urdu_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 51016,
+        "category": "translation",
+        "instruction": "What is the English translation of this Urdu sentence: 'مل جل کر کام کرنے سے کامیابی ملتی ہے۔'",
+        "response": "Working together leads to success.",
+        "instruction_language": "mixed_script",
+        "response_language": "latin_script"
+    },
+    {
+        "index": 2342,
+        "category": "translation",
+        "instruction": "اس انگریزی جملے کو اردو میں ترجمہ کریں: 'He is working hard to achieve his dreams.'",
+        "response": "وہ اپنے خوابوں کو پورا کرنے کے لیے محنت کر رہا ہے۔",
+        "instruction_language": "mixed_script",
+        "response_language": "urdu_script"
+    },
+    {
+        "index": 47627,
+        "category": "translation",
+        "instruction": "اس جملے کو انگریزی میں ترجمہ کریں: 'برائے مہربانی، مجھے اپنا نمبر دیں۔'",
+        "response": "Please, give me your number.",
+        "instruction_language": "urdu_script",
+        "response_language": "latin_script"
+    }
+]

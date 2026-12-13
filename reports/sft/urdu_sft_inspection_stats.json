@@ -1,0 +1,67 @@
+{
+    "dataset": "large-traversaal/urdu-instruct",
+    "tokenizer": "Qwen/Qwen2.5-0.5B",
+    "seed": 42,
+    "splits": {
+        "train": 51686,
+        "test": 1084
+    },
+    "training_examples": 51686,
+    "empty_records": 0,
+    "duplicate_instruction_response_pairs": 0,
+    "duplicate_instructions": 0,
+    "category_distribution": {
+        "generation": 5907,
+        "translation": 10001,
+        "qa": 8177,
+        "classification": 4662,
+        "ethics": 9002,
+        "sentiment": 4347,
+        "reasoning": 9590
+    },
+    "instruction_language_distribution": {
+        "urdu_script": 42813,
+        "mixed_script": 6049,
+        "latin_script": 2766,
+        "unknown": 58
+    },
+    "response_language_distribution": {
+        "urdu_script": 35216,
+        "latin_script": 8378,
+        "mixed_script": 8090,
+        "unknown": 2
+    },
+    "language_pair_distribution": {
+        "urdu_script -> urdu_script": 30935,
+        "mixed_script -> latin_script": 4126,
+        "latin_script -> urdu_script": 2680,
+        "urdu_script -> mixed_script": 7697,
+        "urdu_script -> latin_script": 4179,
+        "mixed_script -> urdu_script": 1601,
+        "latin_script -> latin_script": 55,
+        "mixed_script -> mixed_script": 322,
+        "unknown -> mixed_script": 40,
+        "latin_script -> mixed_script": 31,
+        "unknown -> latin_script": 18,
+        "urdu_script -> unknown": 2
+    },
+    "instruction_token_lengths": {
+        "min": 7,
+        "max": 184,
+        "mean": 44.87,
+        "median": 38,
+        "p95": 91,
+        "p99": 105
+    },
+    "response_token_lengths": {
+        "min": 1,
+        "max": 430,
+        "mean": 54.26,
+        "median": 52,
+        "p95": 128,
+        "p99": 161
+    },
+    "total_instruction_tokens": 2319175,
+    "total_response_tokens": 2804268,
+    "total_content_tokens": 5123443
+}

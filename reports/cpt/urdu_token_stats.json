@@ -1,0 +1,46 @@
+{
+    "train": {
+        "documents": 304067,
+        "size_mb": 1134.15,
+        "words": 143124501,
+        "tokens": 425200427,
+        "tokens_per_word": 2.971
+    },
+    "val": {
+        "documents": 3028,
+        "size_mb": 11.34,
+        "words": 1432055,
+        "tokens": 4254600,
+        "tokens_per_word": 2.971
+    },
+    "test": {
+        "documents": 3156,
+        "size_mb": 11.93,
+        "words": 1502329,
+        "tokens": 4486014,
+        "tokens_per_word": 2.986
+    },
+    "total": {
+        "documents": 310251,
+        "size_mb": 1157.42,
+        "words": 146058885,
+        "tokens": 433941041
+    },
+    "english_replay_targets": {
+        "train": {
+            "20_percent_english": 106300107,
+            "25_percent_english": 141733476,
+            "30_percent_english": 182228754
+        },
+        "val": {
+            "20_percent_english": 1063650,
+            "25_percent_english": 1418200,
+            "30_percent_english": 1823400
+        },
+        "test": {
+            "20_percent_english": 1121504,
+            "25_percent_english": 1495338,
+            "30_percent_english": 1922577
+        }
+    }
+}

@@ -1,0 +1,44 @@
+# ---- Python environment and caches ----
+/venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Secrets (API keys, tokens) ----
+.env
+.env.*
+!.env.example
+*.key
+hf_token*
+
+# ---- Data: everything under data/ stays local (5.2 GB; licensed text) ----
+/data/
+*.tar.bz2
+*.tar.gz
+*.zip
+
+# ---- Model weights and training outputs (Stages 2-4; upload weights to Hugging Face instead) ----
+checkpoints/
+outputs/
+runs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+
+# ---- Caches ----
+.cache/
+hf_cache/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

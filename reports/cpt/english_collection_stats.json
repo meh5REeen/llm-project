@@ -1,0 +1,45 @@
+{
+    "dataset": "HuggingFaceFW/fineweb-edu",
+    "configuration": "sample-10BT",
+    "revision": "v1.4.0",
+    "tokenizer": "Qwen/Qwen2.5-0.5B",
+    "seed": 42,
+    "updated_at": "2026-12-10T13:53:49.029292+00:00",
+    "required_tokens": {
+        "train": 141733476,
+        "val": 1418200,
+        "test": 1495338
+    },
+    "collection_targets": {
+        "train": 144568146,
+        "val": 1446564,
+        "test": 1525245
+    },
+    "splits": {
+        "train": {
+            "documents": 139042,
+            "tokens": 144568642,
+            "words": 109485407,
+            "text_bytes": 675876531
+        },
+        "val": {
+            "documents": 1449,
+            "tokens": 1446770,
+            "words": 1101601,
+            "text_bytes": 6796989
+        },
+        "test": {
+            "documents": 1497,
+            "tokens": 1525260,
+            "words": 1153070,
+            "text_bytes": 7109591
+        }
+    },
+    "collection_complete": true,
+    "total": {
+        "documents": 141988,
+        "tokens": 147540672,
+        "words": 111740078,
+        "text_bytes": 689783111
+    }
+}
