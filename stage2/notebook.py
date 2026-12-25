@@ -10,9 +10,9 @@ def add(text,kind='code'):
     cells.append(cell)
 
 add("""# Stage 2 · Urdu–English continual pretraining
-**1M pilot** · Keep this notebook private. Attach the private Kaggle_CPT dataset, enable Internet and select a GPU. Run all cells once in a fresh session. Colab users should put Kaggle_CPT.zip at the top level of My Drive and select a GPU runtime.
+**30M experiment · UR_RATIO% Urdu, EN_RATIO% English** · Keep this notebook private. Attach the private Kaggle_CPT dataset, enable Internet and select a GPU. Run all cells once in a fresh session. Colab users should put Kaggle_CPT.zip at the top level of My Drive and select a GPU runtime.
 
-One GPU, 750,000 Urdu and 250,000 English tokens, 245 optimizer updates. Compare on 32,768 tokens per language. Reserve full validation for formal runs.""","markdown")
+One GPU, 7,325 optimizer updates. Monitor 32,768 tokens per language every 250 steps. Wait for full validation and the ZIP after the last update.""","markdown")
 add("""# Isolate the training stack from the host environment.
 import sys, tempfile, subprocess, os
 from pathlib import Path
@@ -51,10 +51,10 @@ else:
         z.extractall(root,members=['stage2_hashes.json','cpt_train.jsonl','cpt_val.jsonl','70_30.csv','75_25.csv','80_20.csv'])
 print('Data',root,'Outputs',work)""")
 add("""# Leave these defaults unchanged on the first run.
-RATIO = '75_25'
-BUDGET = 1_000_000
+RATIO = 'RUN_RATIO'
+BUDGET = 30_000_000
 VAL_TOKENS = 32768
-EVERY = 50
+EVERY = 250
 STOP_AFTER = None  # optional absolute optimizer step for a planned pause
 RESUME = None  # path to your own resume.pt, never a third-party checkpoint
 OUT = work / f'cpt_{RATIO}_{BUDGET}'
@@ -63,7 +63,7 @@ add("### Training functions · no editing required","markdown")
 add("source = r"+chr(39)*3+(here/"cpt.py").read_text()+chr(39)*3)
 add("""import json, shutil
 from IPython.display import display, Image
-script=sandbox/"pilot.py"
+script=sandbox/"experiment.py"
 args=(root.as_posix(),OUT.as_posix(),RATIO,BUDGET,VAL_TOKENS,EVERY,str(RESUME) if RESUME else None,STOP_AFTER)
 script.write_text(source + chr(10) + "root,out,*opts="+repr(args)+chr(10)+"run(Path(root),Path(out),*opts)")
 proc=subprocess.Popen([sys.executable,"-u",str(script)],env=env,stdout=subprocess.PIPE,
@@ -71,7 +71,7 @@ proc=subprocess.Popen([sys.executable,"-u",str(script)],env=env,stdout=subproces
 for line in proc.stdout:
     print(line,end="",flush=True)
 if proc.wait():
-    raise RuntimeError("Pilot stopped. Inspect the preceding log.")
+    raise RuntimeError("Experiment stopped. Inspect the preceding log.")
 archive=shutil.make_archive(str(OUT),"zip",OUT)
 print("Download before ending the session",archive)
 report=json.loads((OUT/"metrics.json").read_text())
@@ -82,5 +82,11 @@ display(Image(filename=str(OUT/"loss.png")))""")
 add("""### Save and resume
 On Kaggle save a private notebook version with outputs included, or download the run folder before leaving. Session files alone are temporary. To resume, attach the saved output as input and set RESUME to the path of your own resume.pt. Keep the same settings, increasing STOP_AFTER or setting it to None. On Colab the output folder is on Drive.
 
-For experiments start each ratio from the unchanged base, with RESUME set to None. Use the same budget, validation sample and evaluation interval. Set VAL_TOKENS to None for full validation. Only compare complete runs. Keep the test set offline.""","markdown")
-(here/'Kaggle_Colab_CPT.ipynb').write_text(json.dumps(dict(cells=cells,metadata=dict(kernelspec=dict(name='python3',display_name='Python 3',language='python')),nbformat=4,nbformat_minor=4),indent=1))
+For experiments start each ratio from the unchanged base, with RESUME set to None. Use the same budget, validation sample and evaluation interval. Full validation runs automatically at completion. Only compare complete runs. Keep the test set offline.""","markdown")
+folder=here/"notebooks"
+folder.mkdir(exist_ok=True)
+template=json.dumps(dict(cells=cells,metadata=dict(kernelspec=dict(name='python3',display_name='Python 3',language='python')),nbformat=4,nbformat_minor=4),indent=1)
+for number,ratio in enumerate(("70_30","75_25","80_20"),3):
+    ur,en=ratio.split("_")
+    notebook=template.replace("RUN_RATIO",ratio).replace("UR_RATIO",ur).replace("EN_RATIO",en)
+    (folder/f"{number:02}_CPT_30M_{ratio}.ipynb").write_text(notebook+"\n")

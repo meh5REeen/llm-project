@@ -9,6 +9,7 @@ from peft import LoraConfig, get_peft_model, get_peft_model_state_dict, set_peft
 BASE = "Qwen/Qwen2.5-0.5B"
 RATIOS = ("70_30","75_25","80_20")
 SEED = 42
+REVISION = "060db6499f32faf8b98477b0a26969ef7d8b9987"
 
 
 def verify(root):
@@ -29,7 +30,9 @@ def allocation(root, ratio, budget):
     en = int(ratio[-2:])*budget//100
     left = {"en":en,"ur":budget-en}
     selected = {}
-    with (root/(ratio+".csv")).open() as f:
+    # A common shuffled pool gives nested language subsets for all 30M runs.
+    pool = "75_25" if budget==30_000_000 else ratio
+    with (root/(pool+".csv")).open() as f:
         for row in csv.DictReader(f):
             i,lang = int(row["train_line"]),row["language"]
             take = min(left[lang],int(row["tokens_including_eos"]))
@@ -110,7 +113,9 @@ def evaluate(model,valid,length):
     scores={}
     for lang,arr in valid.items():
         loss=0.
-        for block in blocks(arr,length):
+        for i,block in enumerate(blocks(arr,length),1):
+            if i%1000==0:
+                print(lang,i,"validation windows scored",flush=True)
             x=torch.as_tensor(block,dtype=torch.long,device=model.device)[None,:]
             loss+=float(model(input_ids=x,labels=x).loss)*(x.size(1)-1)
         mean=loss/(len(arr)-1)
@@ -121,7 +126,7 @@ def evaluate(model,valid,length):
     return scores
 
 
-def fit(base,train,valid,out,config,resume=None,stop_after=None):
+def fit(base,train,valid,out,config,resume=None,stop_after=None,full_valid=None):
     out.mkdir(parents=True,exist_ok=True)
     path=out/"resume.pt"
     if path.exists() and resume is None:
@@ -215,6 +220,15 @@ def fit(base,train,valid,out,config,resume=None,stop_after=None):
             if step==stop_after and step<total:
                 return history
     model.save_pretrained(out/"adapter",safe_serialization=True)
+    if full_valid is not None:
+        print("Training complete. Scoring full validation set with adapters off and on.",flush=True)
+        model.eval()
+        with model.disable_adapter():
+            before=evaluate(model,full_valid,length)
+        after=evaluate(model,full_valid,length)
+        result=dict(base=before,final=after,tokens={k:len(v) for k,v in full_valid.items()})
+        (out/"full_validation.json").write_text(json.dumps(result,indent=2))
+        print("Full validation",result,flush=True)
     return history
 
 
@@ -222,14 +236,21 @@ def run(root,out,ratio="75_25",budget=1_000_000,val_tokens=32768,every=50,resume
     if not torch.cuda.is_available():
         raise RuntimeError("Enable a GPU first")
     hashes=verify(root)
-    tok=AutoTokenizer.from_pretrained(BASE)
-    train,valid=prepare(root,tok,ratio,budget,val_tokens)
+    tok=AutoTokenizer.from_pretrained(BASE,revision=REVISION)
+    formal=budget==30_000_000
+    print("Preparing",ratio,budget,"tokens",flush=True)
+    train,valid=prepare(root,tok,ratio,budget,None if formal else val_tokens)
+    full_valid=valid if formal else None
+    if formal:
+        valid={k:v[:val_tokens] for k,v in full_valid.items()}
     print("Prepared",len(train),"tokens · validation",{k:len(v) for k,v in valid.items()},flush=True)
-    model=AutoModelForCausalLM.from_pretrained(BASE,torch_dtype=torch.float16).to("cuda:0")
+    model=AutoModelForCausalLM.from_pretrained(BASE,revision=REVISION,torch_dtype=torch.float16).to("cuda:0")
     cfg=dict(model=BASE,revision=model.config._commit_hash,seed=SEED,ratio=ratio,budget=budget,
              length=513,accum=8,microbatch=2,lr=1e-4,every=every,validation={k:len(v) for k,v in valid.items()},inputs=hashes)
+    if formal:
+        cfg.update(pool="75_25.csv",protocol="nested-30m-v1")
     print(torch.cuda.get_device_name(),cfg)
-    history=fit(model,train,valid,out,cfg,resume,stop_after)
+    history=fit(model,train,valid,out,cfg,resume,stop_after,full_valid)
     import matplotlib.pyplot as plt
     fig,ax=plt.subplots(figsize=(8,4))
     for key in ("train_loss","ur_loss","en_loss"):

@@ -30,3 +30,27 @@ with tempfile.TemporaryDirectory() as d:
     for n in (2,17,18,32,33,34,63,64,65,66):
         assert np.array_equal(np.concatenate([b[:,1:].flatten() for b in batches(data[:n],17,2)]),data[1:n])
     print("PASS: timing, partial and complete batches")
+
+    fit(tiny(),data,valid,root/"formal",cfg,full_valid=valid)
+    scores=json.loads((root/"formal/full_validation.json").read_text())
+    for k in ("ur_ppl","en_ppl"):
+        assert scores["base"][k]==baseline[0][k]
+        assert scores["final"][k]==baseline[-1][k]
+    print("PASS: full validation matches original base and final model")
+
+folder=Path(__file__).parent/"notebooks"
+for number,ratio in enumerate(RATIOS,3):
+    path=folder/f"{number:02}_CPT_30M_{ratio}.ipynb"
+    cells=["".join(c["source"]) for c in json.loads(path.read_text())["cells"] if c["cell_type"]=="code"]
+    for cell in cells:
+        compile(cell,str(path),"exec")
+    scope={"work":Path(".")}
+    exec(cells[2],scope)
+    exec(cells[3],scope)
+    assert scope["source"]==Path(__file__).with_name("cpt.py").read_text()
+    assert scope["RATIO"]==ratio and scope["BUDGET"]==30_000_000 and scope["RESUME"] is None
+    normalized=[c.replace("RATIO = '"+ratio+"'","RATIO = 'ratio'") for c in cells]
+    if number==3:
+        reference=normalized
+    assert normalized==reference
+print("PASS: only the ratio differs between experiment code cells")
