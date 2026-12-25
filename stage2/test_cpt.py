@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as d:
     root=Path(d)
     data=np.arange(100,dtype=np.int32)%60
     valid={"ur":data[:25],"en":data[25:50]}
-    cfg=dict(length=17,accum=2,lr=.001,every=2)
+    cfg=dict(microbatch=2,length=17,accum=2,lr=.001,every=2)
     args=(data,valid,root/"partial",cfg)
     baseline=fit(tiny(),data,valid,root/"full",cfg)
     fit(tiny(),*args,stop_after=2)
@@ -23,3 +23,10 @@ with tempfile.TemporaryDirectory() as d:
     assert a and all(torch.equal(a[k],b[k]) for k in a)
     assert any(t.abs().sum()>0 for k,t in a.items() if "lora_B" in k)
     print("PASS: identical resumed adapter, history and nonzero updates")
+
+    report=json.loads((root/"partial/metrics.json").read_text())
+    assert [r["step"] for r in report["timings"]]==[2,4]
+    assert all(r["train_targets_s"]>=r["overall_targets_s"]>0 for r in report["timings"])
+    for n in (2,17,18,32,33,34,63,64,65,66):
+        assert np.array_equal(np.concatenate([b[:,1:].flatten() for b in batches(data[:n],17,2)]),data[1:n])
+    print("PASS: timing, partial and complete batches")

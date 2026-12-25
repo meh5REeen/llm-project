@@ -7,7 +7,7 @@ python3 stage2/package.py ../data ../Kaggle_CPT.zip
 python3 stage2/notebook.py
 ```
 
-Keep the data private. Only the training and validation splits and ratio plans are included. The first run checks five optimizer updates on one GPU. Save metrics.json, loss.png, resume.pt and the completed adapter folder. Kaggle working files need to be saved outside the session before shutdown. Use only your own trusted checkpoint.
+Keep the data private. Only the training and validation splits and ratio plans are included. The 1M pilot runs 245 updates on one GPU. Each update uses four pairs of 512-target windows except the partial tail. It evaluates 32,768 tokens per language at baseline, every 50 updates and at completion. Download cpt_75_25_1000000.zip before stopping. The notebook isolates the training packages in a temporary subprocess using the host PyTorch installation. Timings measure training and the loop including periodic validation, excluding setup and baseline. Peak memory is PyTorch allocation. Save metrics.json, loss.png, resume.pt and the completed adapter folder. Kaggle working files need to be saved outside the session before shutdown. Use only your own trusted checkpoint.
 
 ## Experiment protocol
 

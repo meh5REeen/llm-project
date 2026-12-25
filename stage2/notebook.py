@@ -10,10 +10,19 @@ def add(text,kind='code'):
     cells.append(cell)
 
 add("""# Stage 2 · Urdu–English continual pretraining
-**First run** · Keep this notebook private. Attach the private Kaggle_CPT dataset, enable Internet and select a GPU. Run all cells once in a fresh session. Colab users should put Kaggle_CPT.zip at the top level of My Drive and select a GPU runtime.
+**1M pilot** · Keep this notebook private. Attach the private Kaggle_CPT dataset, enable Internet and select a GPU. Run all cells once in a fresh session. Colab users should put Kaggle_CPT.zip at the top level of My Drive and select a GPU runtime.
 
-The default is a five-update smoke test. Its small validation samples check the pipeline only. They cannot establish a language improvement.""","markdown")
-add("""%pip install -q transformers==4.48.3 tokenizers==0.21.4 peft==0.14.0 accelerate==1.3.0""")
+One GPU, 750,000 Urdu and 250,000 English tokens, 245 optimizer updates. Compare on 32,768 tokens per language. Reserve full validation for formal runs.""","markdown")
+add("""# Isolate the training stack from the host environment.
+import sys, tempfile, subprocess, os
+from pathlib import Path
+sandbox=Path(tempfile.mkdtemp(prefix="cpt-"))
+libs=sandbox/"libs"
+subprocess.run([sys.executable,"-m","pip","install","-q","--no-deps","--target",str(libs),
+                "transformers==4.48.3","tokenizers==0.21.4","peft==0.14.0","accelerate==1.3.0",
+                "huggingface-hub==0.36.2","safetensors>=0.5.3,<1","regex","hf-xet"],check=True)
+env=dict(os.environ,USE_TF="0",USE_FLAX="0",MPLBACKEND="Agg",
+         PYTHONPATH=os.pathsep.join([str(libs),os.environ.get("PYTHONPATH","")]))""")
 add("""from pathlib import Path
 import zipfile, torch
 if not torch.cuda.is_available():
@@ -43,18 +52,33 @@ else:
 print('Data',root,'Outputs',work)""")
 add("""# Leave these defaults unchanged on the first run.
 RATIO = '75_25'
-BUDGET = 20400
-VAL_TOKENS = 4096
-EVERY = 5
+BUDGET = 1_000_000
+VAL_TOKENS = 32768
+EVERY = 50
 STOP_AFTER = None  # optional absolute optimizer step for a planned pause
 RESUME = None  # path to your own resume.pt, never a third-party checkpoint
 OUT = work / f'cpt_{RATIO}_{BUDGET}'
 print(OUT)""")
 add("### Training functions · no editing required","markdown")
-add((here/'cpt.py').read_text())
-add("""history=run(root,OUT,RATIO,BUDGET,VAL_TOKENS,EVERY,RESUME,STOP_AFTER)
-print('Last metrics',history[-1])
-print('Save this folder before ending your session:',OUT)""")
+add("source = r"+chr(39)*3+(here/"cpt.py").read_text()+chr(39)*3)
+add("""import json, shutil
+from IPython.display import display, Image
+script=sandbox/"pilot.py"
+args=(root.as_posix(),OUT.as_posix(),RATIO,BUDGET,VAL_TOKENS,EVERY,str(RESUME) if RESUME else None,STOP_AFTER)
+script.write_text(source + chr(10) + "root,out,*opts="+repr(args)+chr(10)+"run(Path(root),Path(out),*opts)")
+proc=subprocess.Popen([sys.executable,"-u",str(script)],env=env,stdout=subprocess.PIPE,
+                      stderr=subprocess.STDOUT,text=True)
+for line in proc.stdout:
+    print(line,end="",flush=True)
+if proc.wait():
+    raise RuntimeError("Pilot stopped. Inspect the preceding log.")
+archive=shutil.make_archive(str(OUT),"zip",OUT)
+print("Download before ending the session",archive)
+report=json.loads((OUT/"metrics.json").read_text())
+print("Base",report["history"][0])
+print("Last metrics",report["history"][-1])
+print("Performance",report["timings"][-1])
+display(Image(filename=str(OUT/"loss.png")))""")
 add("""### Save and resume
 On Kaggle save a private notebook version with outputs included, or download the run folder before leaving. Session files alone are temporary. To resume, attach the saved output as input and set RESUME to the path of your own resume.pt. Keep the same settings, increasing STOP_AFTER or setting it to None. On Colab the output folder is on Drive.
 

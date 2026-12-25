@@ -93,6 +93,17 @@ def blocks(data,length):
         yield data[start:start+length]
 
 
+def batches(data,length,size):
+    """Group equal windows. Keep the tail unpadded and score each target once."""
+    windows=list(blocks(data,length))
+    for i in range(0,len(windows),size):
+        group=windows[i:i+size]
+        if len(group[0])!=len(group[-1]):
+            yield np.stack(group[:-1])
+            group=group[-1:]
+        yield np.stack(group)
+
+
 @torch.no_grad()
 def evaluate(model,valid,length):
     model.eval()
@@ -132,7 +143,10 @@ def fit(base,train,valid,out,config,resume=None,stop_after=None):
     for p in params:
         p.data=p.data.float()
     optimizer=torch.optim.AdamW(params,lr=config["lr"],weight_decay=.01)
-    scaler=torch.cuda.amp.GradScaler(enabled=gpu,init_scale=1024)
+    if hasattr(torch.amp,"GradScaler"):
+        scaler=torch.amp.GradScaler("cuda",enabled=gpu,init_scale=1024)
+    else:
+        scaler=torch.cuda.amp.GradScaler(enabled=gpu,init_scale=1024)
     total=math.ceil((len(train)-1)/((length-1)*accum))
     step=0
     if resume:
@@ -143,18 +157,27 @@ def fit(base,train,valid,out,config,resume=None,stop_after=None):
         optimizer.load_state_dict(state["optimizer"])
         scaler.load_state_dict(state["scaler"])
         step,history=state["step"],state["history"]
+    if gpu:
+        torch.cuda.reset_peak_memory_stats()
+    timings=[]
+    if resume:
+        timings=state.get("timings",[])
     started=time.monotonic()
+    train_seconds=0.
+    if step==total:
+        (out/"metrics.json").write_text(json.dumps(dict(config=config,history=history,timings=timings),indent=2))
     initial_step=step
     while step<total:
+        tick=time.monotonic()
         start=step*accum*(length-1)
         chunk=train[start:start+accum*(length-1)+1]
         model.train()
         optimizer.zero_grad(set_to_none=True)
         value=0.
-        for block in blocks(chunk,length):
-            x=torch.as_tensor(block,dtype=torch.long,device=model.device)[None,:]
+        for block in batches(chunk,length,config.get("microbatch",1)):
+            x=torch.as_tensor(block,dtype=torch.long,device=model.device)
             with torch.autocast("cuda",dtype=torch.float16,enabled=gpu):
-                loss=model(input_ids=x,labels=x).loss*((len(block)-1)/(len(chunk)-1))
+                loss=model(input_ids=x,labels=x).loss*(x.size(0)*(x.size(1)-1)/(len(chunk)-1))
             value+=float(loss.detach())
             scaler.scale(loss).backward()
         if not math.isfinite(value):
@@ -164,6 +187,9 @@ def fit(base,train,valid,out,config,resume=None,stop_after=None):
         torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=not gpu)
         scaler.step(optimizer)
         scaler.update()
+        if gpu:
+            torch.cuda.synchronize()
+        train_seconds+=time.monotonic()-tick
         if scaler.get_scale()<scale:
             if scaler.get_scale()<1e-5:
                 raise FloatingPointError("Repeated gradient overflow")
@@ -171,30 +197,37 @@ def fit(base,train,valid,out,config,resume=None,stop_after=None):
         step+=1
         record=dict(step=step,train_loss=value)
         history.append(record)
+        if step%10==0 or step==1:
+            print(f"Step {step}/{total} · loss {value:.4f}",flush=True)
         if step%config["every"]==0 or step==total or step==stop_after:
             record.update(evaluate(model,valid,length))
             elapsed=time.monotonic()-started
             rate=(start+len(chunk)-1-initial_step*accum*(length-1))/elapsed
-            print(f"{step}/{total} · {rate:.0f} targets/s including validation",record,flush=True)
-            torch.save(dict(config=config,step=step,history=history,adapter=get_peft_model_state_dict(model),
+            speed=rate*elapsed/train_seconds
+            peak=torch.cuda.max_memory_allocated()/2**30 if gpu else 0.
+            timings.append(dict(step=step,from_step=initial_step,train_targets_s=speed,
+                                overall_targets_s=rate,peak_allocated_gib=peak,elapsed_seconds=elapsed))
+            print(f"{step}/{total} · {speed:.0f} training targets/s · {rate:.0f} incl validation · peak {peak:.2f} GiB",record,flush=True)
+            torch.save(dict(config=config,step=step,history=history,timings=timings,adapter=get_peft_model_state_dict(model),
                             optimizer=optimizer.state_dict(),scaler=scaler.state_dict()),out/"pending.tmp")
             os.replace(out/"pending.tmp",path)
-            (out/"metrics.json").write_text(json.dumps(dict(config=config,history=history),indent=2))
+            (out/"metrics.json").write_text(json.dumps(dict(config=config,history=history,timings=timings),indent=2))
             if step==stop_after and step<total:
                 return history
     model.save_pretrained(out/"adapter",safe_serialization=True)
     return history
 
 
-def run(root,out,ratio="75_25",budget=20400,val_tokens=4096,every=5,resume=None,stop_after=None):
+def run(root,out,ratio="75_25",budget=1_000_000,val_tokens=32768,every=50,resume=None,stop_after=None):
     if not torch.cuda.is_available():
         raise RuntimeError("Enable a GPU first")
     hashes=verify(root)
     tok=AutoTokenizer.from_pretrained(BASE)
     train,valid=prepare(root,tok,ratio,budget,val_tokens)
+    print("Prepared",len(train),"tokens · validation",{k:len(v) for k,v in valid.items()},flush=True)
     model=AutoModelForCausalLM.from_pretrained(BASE,torch_dtype=torch.float16).to("cuda:0")
     cfg=dict(model=BASE,revision=model.config._commit_hash,seed=SEED,ratio=ratio,budget=budget,
-             length=513,accum=8,lr=1e-4,every=every,validation={k:len(v) for k,v in valid.items()},inputs=hashes)
+             length=513,accum=8,microbatch=2,lr=1e-4,every=every,validation={k:len(v) for k,v in valid.items()},inputs=hashes)
     print(torch.cuda.get_device_name(),cfg)
     history=fit(model,train,valid,out,cfg,resume,stop_after)
     import matplotlib.pyplot as plt
@@ -207,5 +240,5 @@ def run(root,out,ratio="75_25",budget=20400,val_tokens=4096,every=5,resume=None,
     ax.legend()
     fig.tight_layout()
     fig.savefig(out/"loss.png")
-    plt.show()
+    plt.close(fig)
     return history
