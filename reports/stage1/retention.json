@@ -1,0 +1,28 @@
+{
+  "mixed_cpt/train.jsonl": {
+    "identical": 440515,
+    "recounted": 183,
+    "removed": 52
+  },
+  "mixed_cpt/val.jsonl": {
+    "identical": 4419,
+    "removed": 13,
+    "recounted": 3
+  },
+  "mixed_cpt/test.jsonl": {
+    "identical": 4616,
+    "removed": 12,
+    "recounted": 1
+  },
+  "sft/final/train.jsonl": {
+    "identical": 45969,
+    "removed": 22
+  },
+  "sft/final/val.jsonl": {
+    "identical": 2542
+  },
+  "sft/final/test.jsonl": {
+    "identical": 2543,
+    "removed": 2
+  }
+}

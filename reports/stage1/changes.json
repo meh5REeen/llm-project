@@ -1,0 +1,1730 @@
+[
+  [
+    "cpt",
+    "train",
+    19231,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    19304,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    19457,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    20225,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    22880,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    25874,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    30820,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    32988,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    34355,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    38950,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    42943,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45353,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45369,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45375,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45397,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45422,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45424,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45426,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45430,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45432,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45433,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45447,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45448,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45482,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45483,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45515,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45517,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45521,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45879,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    45907,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    57282,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    58109,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    71050,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    72373,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    93686,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    97753,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    121026,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    121114,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    121200,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    121211,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    121330,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    122836,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    123923,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    124129,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    126214,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    127179,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    127537,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    127541,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    139690,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    140861,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    141615,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    143733,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    162152,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    165492,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    165564,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    171577,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    172420,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    174800,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    175978,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    176148,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    179050,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    179847,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    180587,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    181808,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    181948,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    182039,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    182040,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    182319,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    182403,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    187132,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    187996,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    188156,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    191307,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193109,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193120,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193161,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193162,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193177,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193282,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193432,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193468,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    193478,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194385,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194445,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194577,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194601,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194632,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194668,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194819,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    194959,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    195004,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    195244,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    195248,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    195313,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    196493,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    196791,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    197178,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    198030,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    198204,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    199286,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    200162,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    203616,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    203618,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    203637,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    203681,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205280,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205328,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205355,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205364,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205376,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205462,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205526,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    205886,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    206282,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    209350,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    211264,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    213725,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    213730,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    213785,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    213787,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    219982,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    220512,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    228206,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    229503,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    238280,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    238572,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    239175,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    239209,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    239989,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    240347,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    242174,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    242788,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    243650,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    243983,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    245919,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    246205,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    247185,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    247278,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    248916,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    250047,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    250733,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    252108,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    252567,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    253391,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    253789,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    254934,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    256450,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    258877,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    258926,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    260153,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    262392,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    263440,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    266591,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    266699,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    268535,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    272238,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    272309,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    274341,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    275725,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    276215,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    277427,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    278386,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    279171,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    281671,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    281703,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    283077,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    283622,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    284614,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    288901,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    296004,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    296822,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    296864,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    297164,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    302093,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    302951,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    307613,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    308525,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    311113,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    311766,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    311923,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    312345,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    313829,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    314414,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    315902,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    318135,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    320543,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    329587,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    330539,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    337349,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    337773,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    337930,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    344159,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    349144,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    351140,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    353320,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    355975,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    356525,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    365332,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    369413,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    372765,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    374896,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    376183,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    376851,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    378188,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    378414,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    387268,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    388144,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    388566,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    389714,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    390800,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    391448,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    391748,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    392378,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    393941,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    394816,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    396886,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    398593,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    404471,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    406796,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    407033,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    407067,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    407309,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    407622,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    407968,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    408279,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    410281,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    410685,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    411372,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    418754,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    421180,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    421733,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    422701,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "train",
+    424188,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "train",
+    434736,
+    "duplicate"
+  ],
+  [
+    "cpt",
+    "train",
+    436185,
+    "HTML-like markup"
+  ],
+  [
+    "cpt",
+    "val",
+    24,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    93,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    119,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    138,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    262,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    1560,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    1575,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    1743,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    1761,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    1840,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    1904,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "val",
+    2030,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    2783,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "val",
+    3413,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "val",
+    3621,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "val",
+    4399,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    8,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    278,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    959,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    1284,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    1336,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    1346,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    1566,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    1573,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    1733,
+    "NFC and recount"
+  ],
+  [
+    "cpt",
+    "test",
+    2291,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    4508,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    4521,
+    "passage overlap"
+  ],
+  [
+    "cpt",
+    "test",
+    4601,
+    "passage overlap"
+  ],
+  [
+    "sft",
+    "train",
+    25,
+    "unclear Urdu wording"
+  ],
+  [
+    "sft",
+    "train",
+    131,
+    "ambiguous work-rate problem"
+  ],
+  [
+    "sft",
+    "train",
+    420,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    639,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    1565,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    2219,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    3933,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    5972,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    6602,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    11947,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    12103,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    14498,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    16396,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    21440,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    22072,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    23680,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    24839,
+    "duplicate prompt"
+  ],
+  [
+    "sft",
+    "train",
+    25097,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    30455,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    37107,
+    "duplicate prompt"
+  ],
+  [
+    "sft",
+    "train",
+    40355,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "train",
+    42920,
+    "corrupted Unicode"
+  ],
+  [
+    "sft",
+    "test",
+    894,
+    "answer in CPT train"
+  ],
+  [
+    "sft",
+    "test",
+    2087,
+    "corrupted Unicode"
+  ]
+]

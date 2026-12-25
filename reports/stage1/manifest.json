@@ -1,0 +1,161 @@
+{
+  "mixed_cpt/test.jsonl": {
+    "english_percent": 25.10891,
+    "languages": {
+      "en": 1473,
+      "ur": 3144
+    },
+    "records": 4617,
+    "sha256": "cea6443443fc9ee9d77f6976d4ac91976b1eb503ff6436f193f8c93773780e12",
+    "tokens": {
+      "en": 1495347,
+      "ur": 4460097
+    }
+  },
+  "mixed_cpt/train.jsonl": {
+    "english_percent": 24.98804,
+    "languages": {
+      "en": 136661,
+      "ur": 304037
+    },
+    "records": 440698,
+    "sha256": "6fe0e6b097e0c67c2e1fb41864c737af3de7a5ab3a2a1a5231e71f09d6353912",
+    "tokens": {
+      "en": 141640541,
+      "ur": 425192826
+    }
+  },
+  "mixed_cpt/val.jsonl": {
+    "english_percent": 25.0899,
+    "languages": {
+      "en": 1406,
+      "ur": 3016
+    },
+    "records": 4422,
+    "sha256": "b56662edc0cec85dcb80c353da9c301aaffa534df30eb7a630a9b70b7e7fd522",
+    "tokens": {
+      "en": 1419266,
+      "ur": 4237457
+    }
+  },
+  "sft/final/test.jsonl": {
+    "languages": {
+      "en": 1247,
+      "ur": 1296
+    },
+    "records": 2543,
+    "response_tokens": {
+      "en": 209343,
+      "ur": 82967
+    },
+    "sha256": "93341c9652618bb0b124ba8b399c2f59c49f3a2e8d5d8075b5cf6ada43bd7856",
+    "sources": {
+      "HuggingFaceH4/ultrachat_200k": 472,
+      "csebuetnlp/xlsum": 47,
+      "databricks/databricks-dolly-15k": 599,
+      "large-traversaal/urdu-instruct": 1425
+    },
+    "tasks": {
+      "en/classification": 90,
+      "en/general_instruction": 324,
+      "en/generation": 125,
+      "en/information_extraction": 51,
+      "en/qa": 421,
+      "en/reasoning": 10,
+      "en/summarization": 51,
+      "en/translation": 175,
+      "ur/classification": 100,
+      "ur/ethics": 75,
+      "ur/generation": 249,
+      "ur/qa": 300,
+      "ur/reasoning": 275,
+      "ur/sentiment": 75,
+      "ur/summarization": 47,
+      "ur/translation": 175
+    },
+    "tokens": {
+      "en": 342318,
+      "ur": 186840
+    }
+  },
+  "sft/final/train.jsonl": {
+    "languages": {
+      "en": 22480,
+      "ur": 23489
+    },
+    "records": 45969,
+    "response_tokens": {
+      "en": 3778017,
+      "ur": 1497853
+    },
+    "sha256": "597197da232dc00f18ad3ba88339847ae858dda2cece5be15c85c26844feba22",
+    "sources": {
+      "HuggingFaceH4/ultrachat_200k": 8838,
+      "csebuetnlp/xlsum": 1000,
+      "databricks/databricks-dolly-15k": 10464,
+      "large-traversaal/urdu-instruct": 25667
+    },
+    "tasks": {
+      "en/classification": 1620,
+      "en/general_instruction": 5841,
+      "en/generation": 2250,
+      "en/information_extraction": 898,
+      "en/qa": 7643,
+      "en/reasoning": 180,
+      "en/summarization": 898,
+      "en/translation": 3150,
+      "ur/classification": 1800,
+      "ur/ethics": 1350,
+      "ur/generation": 4491,
+      "ur/qa": 5400,
+      "ur/reasoning": 4948,
+      "ur/sentiment": 1350,
+      "ur/summarization": 1000,
+      "ur/translation": 3150
+    },
+    "tokens": {
+      "en": 6206204,
+      "ur": 3572989
+    }
+  },
+  "sft/final/val.jsonl": {
+    "languages": {
+      "en": 1248,
+      "ur": 1294
+    },
+    "records": 2542,
+    "response_tokens": {
+      "en": 211742,
+      "ur": 82423
+    },
+    "sha256": "e0fdfeedbe3a3a16bd6d17c29d9f6f5fc18c293ac3bbfbf9f91ae79057973071",
+    "sources": {
+      "HuggingFaceH4/ultrachat_200k": 490,
+      "csebuetnlp/xlsum": 45,
+      "databricks/databricks-dolly-15k": 581,
+      "large-traversaal/urdu-instruct": 1426
+    },
+    "tasks": {
+      "en/classification": 89,
+      "en/general_instruction": 325,
+      "en/generation": 125,
+      "en/information_extraction": 51,
+      "en/qa": 423,
+      "en/reasoning": 10,
+      "en/summarization": 50,
+      "en/translation": 175,
+      "ur/classification": 100,
+      "ur/ethics": 75,
+      "ur/generation": 249,
+      "ur/qa": 300,
+      "ur/reasoning": 275,
+      "ur/sentiment": 75,
+      "ur/summarization": 45,
+      "ur/translation": 175
+    },
+    "tokens": {
+      "en": 338373,
+      "ur": 185964
+    }
+  }
+}

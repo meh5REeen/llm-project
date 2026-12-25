@@ -1,0 +1,7 @@
+# Python 3.13.7. Only tokenizers is needed for frozen dataset builds.
+tokenizers==0.21.4
+transformers==4.55.4
+datasets==4.0.0
+huggingface-hub==0.34.4
+numpy==2.2.6
+tqdm==4.67.1

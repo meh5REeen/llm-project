@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path('data/sft')
 OUT = ROOT / 'quality_review'
 INPUTS = [ROOT/'urdu_curation/candidates.jsonl',
-          ROOT/'raw/dolly.jsonl', ROOT/'raw/ultrachat.jsonl']  # XL-Sum Urdu summarization source removed from the project
+          ROOT/'raw/dolly.jsonl', ROOT/'raw/ultrachat.jsonl']
 MODEL = 'Qwen/Qwen2.5-0.5B'
 MAX_CONTENT = 1984
 SEED = 42
@@ -136,15 +136,21 @@ def group_key(row):
 def counts(rows):
     return dict(Counter('/'.join(group_key(r)) for r in rows))
 
-def prepare():
-    from transformers import AutoTokenizer
+def prepare(local_tokenizer=None):
     from tqdm import tqdm
     for path in INPUTS:
         if not path.is_file(): raise FileNotFoundError(path)
     OUT.mkdir(parents=True,exist_ok=True)
     if (OUT/'semantic_audit.csv').exists():
         raise SystemExit('Audit already exists. Do not overwrite your review. Use --apply-audit, or back up/rename quality_review before a fresh run.')
-    tokenizer=AutoTokenizer.from_pretrained(MODEL)
+    if local_tokenizer:
+        from tokenizers import Tokenizer
+        tok = Tokenizer.from_file(str(local_tokenizer))
+        def tokenizer(texts, **opts):
+            return {"input_ids": [e.ids for e in tok.encode_batch_fast(texts, add_special_tokens=False)]}
+    else:
+        from transformers import AutoTokenizer
+        tokenizer=AutoTokenizer.from_pretrained(MODEL)
     all_rows=[]; rejected=[]; review=[]; eligible=[]
     seen_uid=set(); stats=Counter(); per_source=defaultdict(Counter)
     for path in INPUTS:
@@ -248,6 +254,11 @@ def apply_audit():
     write_json(OUT/'semantic_audit_stats.json',stats); print(json.dumps(stats,indent=2,ensure_ascii=False))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('--apply-audit',action='store_true'); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument('--apply-audit',action='store_true'); parser.add_argument('--tokenizer',type=Path)
+    parser.add_argument('--sft',type=Path,default=ROOT)
+    parser.add_argument('--out',type=Path,default=OUT)
+    args=parser.parse_args()
+    INPUTS=[args.sft / path.relative_to(ROOT) for path in INPUTS]
+    OUT=args.out
     if args.apply_audit: apply_audit()
-    else: prepare()
+    else: prepare(args.tokenizer)

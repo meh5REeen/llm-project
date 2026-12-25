@@ -1,49 +1,78 @@
-"""CPT <-> SFT overlap check (read-only). 10-word shingles with consistent 1-in-4 sampling applied to both sides.
-An SFT record is 'substantially overlapping' a CPT split if >=30% of its sampled shingles (min 3) occur there.
-Writes data/sft/final/cpt_overlap_report_<splits>.json and cpt_overlap_flagged_<splits>.jsonl. Not a semantic check."""
-import argparse, collections, json, sys, time
+"""Deterministic evaluation-contamination checks. No sampling or persisted Python hashes."""
+from collections import defaultdict, Counter
 from pathlib import Path
-K, MOD, THRESH = 10, 4, 0.30
-FINAL = Path('data/sft/final')
+import argparse
+import json
 
 
-def shingles(text):
-    w = [hash(x) for x in text.split()]
-    return {h for h in (hash(tuple(w[i:i + K])) for i in range(len(w) - K + 1)) if h % MOD == 0}
+def rows(path):
+    with path.open(encoding="utf8") as f:
+        for line in f:
+            yield json.loads(line)
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--cpt', nargs='+', default=['val', 'test']); a = ap.parse_args()
-    sft = []
-    for sp in ('train', 'val', 'test'):
-        for l in (FINAL / f'{sp}.jsonl').open(encoding='utf-8'):
-            r = json.loads(l); sft.append((r['uid'], sp, shingles(r['messages'][0]['content'] + '\n' + r['messages'][1]['content'])))
-    index = collections.defaultdict(list)
-    for i, (_, _, sh) in enumerate(sft):
-        for h in sh: index[h].append(i)
-    rep = {'k_words': K, 'sampling': f'1 in {MOD}', 'threshold': THRESH, 'sft_records': len(sft),
-           'records_with_too_few_shingles(<3, not checkable)': sum(len(s) < 3 for _, _, s in sft), 'cpt': {}}
-    flagged = {}
-    for cs in a.cpt:
-        t0 = time.time(); hits = collections.Counter(); docs = 0
-        for l in (Path('data/mixed_cpt') / f'{cs}.jsonl').open(encoding='utf-8'):
-            docs += 1; seen = set()
-            for h in shingles(json.loads(l)['text']):
-                for i in index.get(h, ()):
-                    hits[i] += 1
-            if docs % 20000 == 0: print(cs, docs, f'{time.time()-t0:.0f}s', flush=True)
-        by = collections.Counter(); subst = collections.Counter()
-        for i, c in hits.items():
-            uid, sp, sh = sft[i]; by[sp] += 1
-            if len(sh) >= 3 and c / len(sh) >= THRESH: subst[sp] += 1; flagged.setdefault(uid, {'uid': uid, 'sft_split': sp, 'cpt_hits': {}})['cpt_hits'][cs] = round(c / len(sh), 3)
-        rep['cpt'][cs] = {'cpt_documents': docs, 'sft_records_with_any_shared_shingle_by_sft_split': dict(by), 'sft_records_substantial_overlap_by_sft_split': dict(subst)}
-        print(cs, rep['cpt'][cs], flush=True)
-    rep['flagged_total'] = len(flagged)
-    name = '_'.join(a.cpt)
-    (FINAL / f'cpt_overlap_report_{name}.json').write_text(json.dumps(rep, indent=2), encoding='utf-8')
-    with (FINAL / f'cpt_overlap_flagged_{name}.jsonl').open('w', encoding='utf-8') as f:
-        for v in flagged.values(): f.write(json.dumps(v) + '\n')
+def scan(root):
+    # Index only held-out text. Compare its disjoint blocks to ALL sliding training windows.
+    index = defaultdict(set)
+    lengths = {}
+    width = 6
+    for split in ("val", "test"):
+        for kind, folder in (("cpt", "mixed_cpt"), ("sft", "sft/final")):
+            for i, r in enumerate(rows(root / folder / f"{split}.jsonl"), 1):
+                text = r["text"] if kind == "cpt" else " ".join(m["content"] for m in r["messages"])
+                w = text.split()
+                k = 32 if kind == "cpt" else 10
+                key = kind, split, i
+                if len(w) < k + 2:
+                    k = len(w)  # full short prompt + response, or short document
+                step = k if kind == "cpt" else 1
+                blocks = [tuple(w[j:j+k]) for j in range(0, len(w)-k+1, step)]
+                if kind == "sft":
+                    blocks = sorted(set(blocks))
+                lengths[key] = len(blocks)
+                if k < width:
+                    # Short rows use the same index width as the smallest record.
+                    width = k
+                    index2 = defaultdict(set)
+                    for entries in index.values():
+                        for entry in entries:
+                            index2[entry[0][:width]].add(entry)
+                    index = index2
+                for block, count in Counter(blocks).items():
+                    index[block[:width]].add((block, key, count))
+    counts = Counter()
+    for source in ("train", "val"):
+        for r in rows(root / "mixed_cpt" / f"{source}.jsonl"):
+            w = r["text"].split()
+            for j, prefix in enumerate(zip(*(w[offset:] for offset in range(width)))):
+                if prefix not in index:
+                    continue
+                entries = index[prefix]
+                for block, key, weight in list(entries):
+                    if source == "val" and key[1] == "val" and key[0] == "cpt":
+                        continue
+                    if tuple(w[j:j+len(block)]) == block:
+                        counts[key] += weight
+                        entries.remove((block, key, weight))
+                if not entries:
+                    del index[prefix]
+        if source == "train":
+            print("Finished CPT training scan", flush=True)
+    flagged = []
+    for key, n in sorted(counts.items()):
+        total = lengths[key]
+        if key[0] == "cpt":
+            reject = n >= min(3, total) and 2*n >= total
+        else:
+            reject = n >= min(3, total) and 10*n >= 3*total
+        if reject:
+            flagged.append([*key, n, total])
+    return {"checked":len(lengths), "any_match":len(counts), "flagged":flagged}
 
 
-if __name__ == '__main__':
-    sys.stdout.reconfigure(encoding='utf-8'); main()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(scan(args.root), indent=2)+"\n")

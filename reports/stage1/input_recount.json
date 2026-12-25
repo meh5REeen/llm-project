@@ -1,0 +1,27 @@
+{
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "sft/final/val.jsonl": {
+    "records": 2542,
+    "mismatches": {}
+  },
+  "sft/final/test.jsonl": {
+    "records": 2545,
+    "mismatches": {}
+  },
+  "sft/final/train.jsonl": {
+    "records": 45991,
+    "mismatches": {}
+  },
+  "mixed_cpt/val.jsonl": {
+    "records": 4435,
+    "mismatches": {}
+  },
+  "mixed_cpt/test.jsonl": {
+    "records": 4629,
+    "mismatches": {}
+  },
+  "mixed_cpt/train.jsonl": {
+    "records": 440750,
+    "mismatches": {}
+  }
+}
