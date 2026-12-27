@@ -37,3 +37,9 @@ Run 06_decoding.ipynb on a T4 with Internet and only the private Stage4_Decoding
 This follow-up uses both SFT models on 18 fresh one-sentence tasks, balanced by output language and task. It verifies adapter hashes, compares attached and merged FP32 logits on one prompt and measures the rank of ChatML end (151645) and end-of-text (151643) after supplied reference answers. A low rank number is better. These probes diagnose behavior at plausible answer boundaries. They do not establish why a model learned that behavior.
 
 Each policy uses greedy decoding with a 128-token ceiling. The baseline is followed by an answer-only 1.12 repetition penalty with repeated four-token sequences blocked, then the same controls with a sentence or blank-line stop. Natural stops, forced boundaries and limit hits are separate counts. Inspect answers for meaning, missing content and premature stops, especially around abbreviations and decimals. Forced stops can conceal a failure to learn termination. Never infer higher accuracy from shorter answers alone. These development results are separate from the frozen 100-prompt evaluation.
+
+### Notebook 06 findings
+
+Across 18 prompts per model, both greedy and penalty-only decoding hit the cap every time. The penalty reduced detected repeats from 10 to 0 for CPT + SFT and 12 to 3 for direct SFT. Neither stop token ranked first after any reference answer. The attached and merged models agreed on the top token in each single-prompt check.
+
+Guarded decoding forced all 36 responses to end at boundaries, with zero detected repeats or FilterWhere artifacts. Neither model stopped naturally. Both gave incorrect Urdu leap-year answers, and CPT + SFT named Lhasa as Nepal’s capital in English. Reserve this setting for single-sentence demos and disclose the forced cutoff. Accuracy remains unresolved. See [verified development counts](../reports/stage4/decoding_summary.json).

@@ -1,0 +1,87 @@
+{
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "hashes": {
+    "cpt": "fb69f63768efd61857bbd64d5c90e3e9bc4cd4e0bda130e9634ff5859c0f6c97",
+    "direct": "dd4b0ce08a9e64b327053c3b9cb492f19cef2a12558a7698aa8938fa57237fbb",
+    "cpt_sft": "ad604d7568a5d6d5802be258270fe7f23639c7aea3d55d1c1ccb0246702b05c3"
+  },
+  "end_ids": [
+    151645,
+    151643
+  ],
+  "results": {
+    "cpt_sft": {
+      "merge_max_logit_delta": 2.8133392333984375e-05,
+      "merge_top_match": true,
+      "median_end_rank": 36.0,
+      "top_stop_count": 0,
+      "greedy": {
+        "n": 18,
+        "natural": 0,
+        "boundary": 0,
+        "capped": 18,
+        "median_tokens": 128.0,
+        "repeat": 10,
+        "artifact": 6,
+        "empty": 0
+      },
+      "penalty": {
+        "n": 18,
+        "natural": 0,
+        "boundary": 0,
+        "capped": 18,
+        "median_tokens": 128.0,
+        "repeat": 0,
+        "artifact": 6,
+        "empty": 0
+      },
+      "guarded": {
+        "n": 18,
+        "natural": 0,
+        "boundary": 18,
+        "capped": 0,
+        "median_tokens": 15.0,
+        "repeat": 0,
+        "artifact": 0,
+        "empty": 0
+      }
+    },
+    "direct": {
+      "merge_max_logit_delta": 3.0294060707092285e-05,
+      "merge_top_match": true,
+      "median_end_rank": 32.0,
+      "top_stop_count": 0,
+      "greedy": {
+        "n": 18,
+        "natural": 0,
+        "boundary": 0,
+        "capped": 18,
+        "median_tokens": 128.0,
+        "repeat": 12,
+        "artifact": 8,
+        "empty": 0
+      },
+      "penalty": {
+        "n": 18,
+        "natural": 0,
+        "boundary": 0,
+        "capped": 18,
+        "median_tokens": 128.0,
+        "repeat": 3,
+        "artifact": 9,
+        "empty": 0
+      },
+      "guarded": {
+        "n": 18,
+        "natural": 0,
+        "boundary": 18,
+        "capped": 0,
+        "median_tokens": 16.0,
+        "repeat": 0,
+        "artifact": 0,
+        "empty": 0
+      }
+    }
+  },
+  "elapsed_seconds": 77.70480344199999
+}
