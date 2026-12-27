@@ -1,0 +1,26 @@
+{
+  "train": {
+    "read": 45969,
+    "kept": {
+      "ur": 23489,
+      "en": 22480
+    },
+    "dropped": {},
+    "supervised_tokens": {
+      "ur": 1521342,
+      "en": 3800497
+    }
+  },
+  "val": {
+    "read": 2542,
+    "kept": {
+      "ur": 1294,
+      "en": 1248
+    },
+    "dropped": {},
+    "supervised_tokens": {
+      "ur": 83717,
+      "en": 212990
+    }
+  }
+}
