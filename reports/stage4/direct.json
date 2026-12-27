@@ -1,0 +1,30 @@
+{
+  "direct": {
+    "config": {
+      "model": "direct",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "adapter_hashes": [
+        "dd4b0ce08a9e64b327053c3b9cb492f19cef2a12558a7698aa8938fa57237fbb"
+      ],
+      "prompts": "b4bd030236d9317103567f729e2d488c4a2cbadbf27ee054c22c68a5de2b1d1e",
+      "test": "cea6443443fc9ee9d77f6976d4ac91976b1eb503ff6436f193f8c93773780e12",
+      "base_tokenizer": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "max_new_tokens": 128
+    },
+    "scores": {
+      "ur": {
+        "targets": 4460096,
+        "loss": 2.6208624413264263,
+        "ppl": 13.747574950565157
+      },
+      "en": {
+        "targets": 1495346,
+        "loss": 2.8603689659267983,
+        "ppl": 17.467970833765605
+      }
+    },
+    "responses": 100,
+    "empty": 0,
+    "capped": 100
+  }
+}
