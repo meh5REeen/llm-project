@@ -40,8 +40,30 @@ def get_adapters(stamp):
     return engine.find_adapters()
 
 
-stamp = tuple(sorted((str(p), p.stat().st_mtime) for p in engine.ADAPTERS.rglob("*")))
-adapters = get_adapters(stamp)
+def secret(name):
+    try:
+        return st.secrets.get(name)
+    except FileNotFoundError:  # no secrets file when running locally
+        return None
+
+
+@st.cache_resource(show_spinner="Downloading trained adapters…")
+def fetch_adapters(repo):
+    engine.download_adapters(repo, secret("HF_TOKEN"))
+
+
+def local_adapters():
+    engine.ADAPTERS.mkdir(exist_ok=True)
+    stamp = tuple(sorted((str(p), p.stat().st_mtime) for p in engine.ADAPTERS.rglob("*")))
+    return get_adapters(stamp)
+
+
+adapters = local_adapters()
+# On a cloud host the adapters are not in Git. Set ADAPTER_REPO (and HF_TOKEN for a private repo)
+# in the app's secrets to download them.
+if not {"cpt", "cpt_sft"} <= set(adapters) and secret("ADAPTER_REPO"):
+    fetch_adapters(secret("ADAPTER_REPO"))
+    adapters = local_adapters()
 available = [label for label, needs in engine.MODELS.items() if all(n in adapters for n in needs)]
 
 with st.sidebar:
@@ -57,8 +79,9 @@ st.title("Urdu–English Chat")
 st.caption("Qwen2.5-0.5B adapted to Urdu with continued pretraining and instruction tuning")
 
 if not {"cpt", "cpt_sft"} <= set(adapters):
-    st.warning("The trained adapters are not in `demo/adapters/`, so only the untrained base model "
-               "is available. See `demo/README.md`.")
+    st.warning("The trained adapters were not found, so only the untrained base model is available. "
+               "Locally, put them in `demo/adapters/`. On Streamlit Cloud, set `ADAPTER_REPO` and "
+               "`HF_TOKEN` in the app's secrets. See `demo/README.md`.")
 
 chat_tab, results_tab, about_tab = st.tabs(["Chat", "Results", "About"])
 
