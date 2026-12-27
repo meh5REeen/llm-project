@@ -32,6 +32,9 @@ wandb/
 *.ckpt
 *.gguf
 
+# ---- Demo: private adapter weights stay local ----
+/demo/adapters/
+
 # ---- Caches ----
 .cache/
 hf_cache/

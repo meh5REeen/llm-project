@@ -65,7 +65,7 @@ python stage4/test_decoding.py ../qwen-tokenizer.json
 
 ## Verify the private release
 
-The six files in [the release manifest](reports/stage1/manifest.json) are the training and evaluation inputs. Only read the three named splits per dataset. Earlier reports under reports/cpt and reports/sft describe intermediate data.
+This project adapts the small open model **Qwen2.5-0.5B** to Urdu while keeping its English. It has four stages: data curation, LoRA continued pretraining (CPT), LoRA instruction tuning (SFT) and a held-out bilingual evaluation. A Streamlit app demonstrates bilingual chat with the final model.
 
 The original release used Python 3.13.7. The default local data directory is a sibling of this repository. Override DATA for other layouts.
 
@@ -88,6 +88,29 @@ python3 data_collection/ratio_plan.py "$DATA/rebuilt/mixed_cpt/train.jsonl" "$DA
 python3 data_collection/verify_stage1.py "$DATA/rebuilt" --archive ../data.zip --plans "$DATA/rebuilt/ratio_plans"
 ```
 
-The output directory must be new. To rebuild from an extracted original archive replace the first argument to stage1.py with its data directory. A clean reverse check prints an empty list. The optional archive check also verifies all six original files. Keep licensed content, the human review worksheet, and backups private.
+The output directory must be new. A clean reverse-overlap check prints an empty list.
 
-See [Stage 1](docs/STAGE1.md) for sourcing, quality limits and the review replay.
+### Tests
+
+These run offline on CPU with tiny random models.
+
+```sh
+python data_collection/test_stage1.py
+python stage2/test_cpt.py
+python stage3/test_sft.py
+python stage4/test_stage4.py /path/to/qwen/tokenizer.json
+python stage4/test_decoding.py /path/to/qwen/tokenizer.json
+```
+
+## Limitations
+
+- **Small model.** At 0.5B parameters, answers are often factually wrong, especially open questions in Urdu. Translation was the weakest task for both SFT models.
+- **No natural stopping.** The SFT models rarely produce an end token. The demo's sentence stop hides this and can cut answers short, for example at a decimal point.
+- **Single-turn only.** The training data contains no multi-turn conversations.
+- **Evaluation limits.** One automated judge from the same model family, one training seed per setting, one decoding policy and a 100-prompt benchmark. No human bilingual review has been done yet.
+
+Treat the model as a research prototype, not a production assistant.
+
+## Acknowledgements
+
+Built on [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B) and trained with [PEFT](https://github.com/huggingface/peft) and [Transformers](https://github.com/huggingface/transformers). Datasets: FineWeb-Edu, urdu-instruct (large-traversaal), XL-Sum (csebuetnlp), Dolly (Databricks) and UltraChat (HuggingFaceH4), plus the Urdu sources listed in the [data card](reports/cpt/urdu_corpus/DATA_CARD.md). Each dataset keeps its own licence.
