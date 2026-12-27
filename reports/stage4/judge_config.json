@@ -1,0 +1,10 @@
+{
+  "judge": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "criteria": {
+    "correctness": "Correctness and faithfulness. For summaries penalize unsupported claims. For translations preserve meaning, polarity, entities and numbers.",
+    "instruction": "Compliance with the requested task, format, brevity and constraints.",
+    "fluency": "Natural, grammatical, readable language with appropriate vocabulary.",
+    "language": "Use of the requested output language. Allow proper nouns, units, numerals and accepted loanwords."
+  }
+}
