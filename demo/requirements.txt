@@ -1,5 +1,7 @@
+# CPU-only PyTorch: much smaller install, and cloud hosts such as Streamlit Community Cloud have no GPU.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
 transformers==4.55.4
 peft==0.17.1
-torch
 streamlit
 pandas

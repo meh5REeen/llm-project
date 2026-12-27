@@ -46,14 +46,28 @@ def find_adapters(root=ADAPTERS):
     return found
 
 
+def download_adapters(repo, token=None, root=ADAPTERS):
+    """Fetch adapters from a Hugging Face model repo, for hosts without local copies.
+
+    Accepts zips or plain adapter folders at any depth; find_adapters picks them out by hash.
+    """
+    from huggingface_hub import snapshot_download
+    snapshot_download(repo, token=token, local_dir=str(root),
+                      allow_patterns=["*.zip", "*adapter_config.json", "*adapter_model.safetensors"])
+
+
 def load(label, adapters):
     tok = AutoTokenizer.from_pretrained(BASE, revision=REV)
-    model = AutoModelForCausalLM.from_pretrained(BASE, revision=REV, torch_dtype=torch.float32)
+    # Half precision on CPU keeps peak memory near 1.3 GB instead of 3.1 GB,
+    # so the app fits on small hosts such as Streamlit Community Cloud.
+    cuda = torch.cuda.is_available()
+    dtype = torch.float32 if cuda else torch.bfloat16
+    model = AutoModelForCausalLM.from_pretrained(BASE, revision=REV, torch_dtype=dtype,
+                                                 low_cpu_mem_usage=True)
     # Order matters: the SFT adapter sits on top of the merged CPT model.
     for name in MODELS[label]:
         model = PeftModel.from_pretrained(model, str(adapters[name])).merge_and_unload()
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    return tok, model.to(device).eval()
+    return tok, model.to("cuda" if cuda else "cpu").eval()
 
 
 def build_prompt(messages):

@@ -24,6 +24,22 @@ demo\.venv\Scripts\streamlit run demo\app.py
 
 Open http://localhost:8501. The first run downloads the base model (about 1 GB) to `demo/.cache/`. It runs on CPU, or on a GPU if PyTorch can see one.
 
+## Deploy on Streamlit Community Cloud
+The adapters are not in Git, so the cloud app downloads them from a private Hugging Face model repo.
+
+1. Upload `Stage4_CPT.zip` and `cpt_sft_adapter.zip` to a **private** Hugging Face model repo.
+2. Create a Hugging Face access token with **read** permission.
+3. In Streamlit Cloud, open the app's **Settings → Secrets** and add:
+
+   ```toml
+   ADAPTER_REPO = "your-username/your-adapter-repo"
+   HF_TOKEN = "hf_..."
+   ```
+
+4. Reboot the app. The first start downloads the adapters and the base model.
+
+The app checks each downloaded adapter's SHA-256 before using it. On CPU it loads the model in bfloat16, which keeps peak memory near 1.3 GB, inside the free tier's limit.
+
 ## Suggested walkthrough
 1. Click the English and Urdu examples. Each question is answered on its own, because the model was trained on single question–answer pairs.
 2. Show a translation and a summary.
