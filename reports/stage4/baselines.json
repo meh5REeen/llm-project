@@ -1,0 +1,54 @@
+{
+  "base": {
+    "config": {
+      "model": "base",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "adapter_hashes": [],
+      "prompts": "b4bd030236d9317103567f729e2d488c4a2cbadbf27ee054c22c68a5de2b1d1e",
+      "test": "cea6443443fc9ee9d77f6976d4ac91976b1eb503ff6436f193f8c93773780e12",
+      "base_tokenizer": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "max_new_tokens": 128
+    },
+    "scores": {
+      "ur": {
+        "targets": 4460096,
+        "loss": 2.8410822683836114,
+        "ppl": 17.134299416554825
+      },
+      "en": {
+        "targets": 1495346,
+        "loss": 2.797744362998096,
+        "ppl": 16.40759542026533
+      }
+    },
+    "responses": 100,
+    "empty": 0,
+    "capped": 97
+  },
+  "instruct": {
+    "config": {
+      "model": "instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "adapter_hashes": [],
+      "prompts": "b4bd030236d9317103567f729e2d488c4a2cbadbf27ee054c22c68a5de2b1d1e",
+      "test": "cea6443443fc9ee9d77f6976d4ac91976b1eb503ff6436f193f8c93773780e12",
+      "base_tokenizer": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "max_new_tokens": 128
+    },
+    "scores": {
+      "ur": {
+        "targets": 4460096,
+        "loss": 2.9193908828007107,
+        "ppl": 18.529997081589016
+      },
+      "en": {
+        "targets": 1495346,
+        "loss": 2.858333520836807,
+        "ppl": 17.432451898983626
+      }
+    },
+    "responses": 100,
+    "empty": 0,
+    "capped": 48
+  }
+}

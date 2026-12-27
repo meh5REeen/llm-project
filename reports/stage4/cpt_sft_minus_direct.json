@@ -1,0 +1,10 @@
+{
+  "mean_difference": 0.1775,
+  "paired_95_interval": [
+    -0.005,
+    0.3625
+  ],
+  "wins": 32,
+  "ties": 38,
+  "losses": 30
+}
