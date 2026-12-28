@@ -13,16 +13,13 @@ EXAMPLES = [  # chosen from tasks the model handles; open Urdu factual questions
     "انگریزی میں ترجمہ کریں: آج موسم بہت اچھا ہے۔",
     "Translate into Urdu: I am reading a book.",
     "انگریزی میں ترجمہ کریں: میں کل لاہور جاؤں گا۔",
-    "Summarize in one sentence: The roof leaked during a storm. The theatre will close for two days to fix the leak.",
+    "Summarize: The roof leaked, so the theatre closed for repairs.",
     "اس جملے کا جذبہ بتائیں: مجھے یہ فلم بہت پسند آئی۔",
 ]
 
 st.set_page_config(page_title="Urdu–English Chat", page_icon="💬", layout="centered")
-# Let each paragraph pick its own direction, so Urdu reads right to left and English left to right.
-st.markdown("""<style>
-[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li,
-[data-testid="stChatInput"] textarea, .stButton p {unicode-bidi: plaintext; text-align: start;}
-</style>""", unsafe_allow_html=True)
+st.markdown("<style>" + (engine.HERE / "theme.css").read_text(encoding="utf-8") + "</style>",
+            unsafe_allow_html=True)
 
 
 def plain(text):
@@ -79,8 +76,15 @@ with st.sidebar:
         st.session_state.messages = []
     st.caption("A 0.5B research prototype. Answers are often wrong; check anything important.")
 
-st.title("Urdu–English Chat")
-st.caption("Qwen2.5-0.5B adapted to Urdu with continued pretraining and instruction tuning")
+st.markdown("""
+<div class="welcome">
+  <small>QWEN2.5 · 0.5B</small>
+  <h1>Urdu–English Chat</h1>
+  <div class="intro">Ask a question, translate a sentence or summarize a passage.</div>
+  <div class="greetings" aria-hidden="true"><b>Hello!</b><b lang="ur" dir="rtl">سلام</b></div>
+</div>
+""", unsafe_allow_html=True)
+st.caption(f"**{label}** · {mode} · {limit} tokens")
 
 if not {"cpt", "cpt_sft"} <= set(adapters):
     st.warning("The trained adapters were not found, so only the untrained base model is available. "
@@ -122,7 +126,7 @@ with chat_tab:
     messages = st.session_state.setdefault("messages", [])
     picked = None
     if not messages:
-        st.markdown("Ask in **English** or **اردو**, or try one of these:")
+        st.markdown("**Try a prompt**　·　مثال منتخب کریں")
         columns = st.columns(2)
         for i, example in enumerate(EXAMPLES):
             if columns[i % 2].button(example, key=f"example{i}", use_container_width=True):
