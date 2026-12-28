@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 
 import engine
+from translation_aid import reference, translation_context
 
 REPORTS = engine.HERE.parent / "reports" / "stage4"
 EXAMPLES = [  # chosen from tasks the model handles; open Urdu factual questions often fail
@@ -71,6 +72,9 @@ with st.sidebar:
     label = st.selectbox("Model", available)
     mode = st.radio("Answer style", engine.MODES)
     limit = st.slider("Token limit", 32, 256, 128, 16)
+    guided = st.checkbox("Give Qwen three Urdu translation examples", value=False)
+    aid = st.checkbox("Show rule-based Urdu comparison", value=True,
+                      help="Separate from the model. Covers simple preferences and activities. Turn off for model-only testing.")
     if st.button("Clear chat", use_container_width=True):
         st.session_state.messages = []
     st.caption("A 0.5B research prototype. Answers are often wrong; check anything important.")
@@ -130,11 +134,16 @@ with chat_tab:
                 st.markdown(plain(message["content"]) if message["role"] == "user" else message["content"])
                 if message.get("note"):
                     st.caption(message["note"])
+                if aid and message.get("reference"):
+                    st.markdown("**Rule-based translation · separate from Qwen**")
+                    st.markdown(message["reference"])
+                    if "\n" in message["reference"]:
+                        st.caption("Masculine and feminine forms, respectively.")
 
 prompt = st.chat_input("Type a message · پیغام لکھیں") or picked
 if prompt:
-    # One question at a time: the model was trained on single question-answer pairs.
-    context = [{"role": "user", "content": prompt}]
+    context = translation_context(prompt, guided)
+    method = " · three examples" if len(context) > 1 else ""
     with history:
         with st.chat_message("user"):
             st.markdown(plain(prompt))
@@ -145,5 +154,5 @@ if prompt:
     answer = answer if isinstance(answer, str) else ""
     messages.append({"role": "user", "content": prompt})
     messages.append({"role": "assistant", "content": answer.strip() or "*(empty answer)*",
-                     "note": f"{label} · {reply.tokens} tokens · {reply.reason}"})
+                     "reference": reference(prompt), "note": f"{label}{method} · {reply.tokens} tokens · {reply.reason}"})
     st.rerun()

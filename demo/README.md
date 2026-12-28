@@ -45,3 +45,9 @@ The app checks each downloaded adapter's SHA-256 before using it. On CPU it load
 2. Show a translation and a summary.
 3. Switch **Answer style** to *Raw greedy* to show the stopping problem openly.
 4. Open the **Results** tab.
+
+### Optional translation comparison
+
+For simple English-to-Urdu requests such as “Translate into Urdu: We like books”, the demo displays a separate rule-based translation below the original model output. It combines a small offline dictionary with Urdu grammar patterns. It covers preferences and a limited set of ongoing activities. Unrecognized inputs show only the model answer. Disable the sidebar comparison for model-only tests. This aid does not contribute to any reported score.
+
+The optional three-example mode supplies fixed translation examples to Qwen for explicit English-to-Urdu requests. It is off by default. Compare the same request with and without it. Improvements have not been established.
